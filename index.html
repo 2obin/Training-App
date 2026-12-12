@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="de"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1220"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Trainingsplan"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png"><link rel="icon" type="image/svg+xml" href="./icons/icon.svg"><title>Trainingsplan</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--text:#142033;--muted:#667085;--line:#e4e9f1;--accent:#2563eb;--accent2:#dbeafe;--danger:#b42318;--green:#16a34a;--shadow:0 10px 28px rgba(15,23,42,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#09111f;--card:#111c2f;--text:#edf3ff;--muted:#9cabbd;--line:#25334a;--accent:#60a5fa;--accent2:#17345e;--danger:#ff8f87;--green:#4ade80;--shadow:0 12px 30px rgba(0,0,0,.28)}}
+html{scrollbar-gutter:stable}
+.nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}
+.nav .btn{min-width:0}
+.chart-point-hit{fill:transparent;cursor:pointer}
+.chart-detail{display:none;margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px;font-weight:700}
+.chart-detail.visible{display:block}
+#printPlan{display:none}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(30px + env(safe-area-inset-bottom))}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:980px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 14px 28px}header{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}h1{font-size:clamp(28px,6vw,42px);line-height:1.05;margin:0 0 7px;letter-spacing:-.03em}.sub{color:var(--muted);margin:0}.actions,.nav,.filters,.modal-foot{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;padding:10px 13px;font-weight:750}.btn.primary,.btn.active{background:var(--accent);border-color:var(--accent);color:white}.btn.danger{color:var(--danger)}.nav{margin:20px 0}.nav .btn{flex:1;min-width:120px}.view[hidden]{display:none}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:14px}.stat strong{display:block;font-size:23px}.stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.045em;font-weight:800}.filters{margin:14px 0}.field{flex:1;min-width:180px}.field label{display:block;color:var(--muted);font-size:12px;font-weight:800;margin:0 0 5px 3px}.input{width:100%;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:13px;padding:11px 13px}.week{margin-top:24px}.week-head{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--line);padding:0 2px 9px;margin-bottom:10px}.week-head h2{margin:0;font-size:20px}.week-total{color:var(--muted);font-weight:700;font-size:14px}.list{display:grid;gap:10px}.session{display:grid;grid-template-columns:86px 6px 1fr auto;gap:13px;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:14px;box-shadow:var(--shadow);width:100%;text-align:left;color:var(--text);font:inherit}.datebox{display:flex;flex-direction:column;justify-content:center}.dow{font-weight:850;font-size:13px;text-transform:uppercase;color:var(--muted)}.date{font-size:18px;font-weight:900}.bar{border-radius:99px;background:var(--color,#7c3aed)}.content h3{margin:0 0 5px;font-size:18px}.meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.chip{background:var(--accent2);padding:5px 8px;border-radius:999px;font-size:12px;font-weight:750}.session-description{margin:12px 0 0;color:var(--muted);font-weight:400}.km{font-weight:900;white-space:nowrap;align-self:start;background:var(--bg);padding:7px 9px;border-radius:10px}.empty{text-align:center;color:var(--muted);padding:42px 15px;background:var(--card);border:1px dashed var(--line);border-radius:17px}.panel{padding:16px}.chart-wrap{position:relative;width:100%;height:230px;overflow:hidden}.chart-wrap svg{display:block;width:100%;height:100%}.chart-grid{stroke:var(--line);stroke-width:1}.chart-axis{fill:var(--muted);font-size:11px}.chart-plan{fill:none;stroke:#2563eb;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chart-dot-plan{fill:#2563eb}.chart-empty{fill:var(--muted);font-size:13px}.week-nav{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:14px 0}.week-title{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.week-title strong{display:block;font-size:17px}.week-title span{display:block;color:var(--muted);font-size:13px;margin-top:2px}.chart-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}.chart-head h2{font-size:18px;margin:0}.chart-summary{color:var(--muted);font-size:13px;font-weight:700}.dialog{border:none;border-radius:20px;background:var(--card);color:var(--text);width:min(720px,calc(100% - 24px));padding:0;box-shadow:0 25px 80px rgba(0,0,0,.35)}.dialog::backdrop{background:rgba(2,6,23,.66);backdrop-filter:blur(4px)}.modal-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}.modal-head h2{margin:0}.modal-body{padding:18px 20px}.modal-body p{margin-top:0;color:var(--muted)}.modal-body #copySpecBtn{display:block;margin-bottom:10px}textarea{width:100%;min-height:320px;resize:vertical;border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--text);padding:12px;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace}.modal-foot{justify-content:space-between;padding:16px 20px;border-top:1px solid var(--line)}.left-actions,.right-actions{display:flex;gap:8px;flex-wrap:wrap}.status{min-height:22px;margin-top:8px;font-size:14px;font-weight:700}.ok{color:var(--green)}.bad{color:var(--danger)}
+@media(max-width:680px){header{display:block}.actions{margin-top:12px}.stats{grid-template-columns:repeat(2,1fr)}.session{grid-template-columns:69px 5px 1fr}.km{grid-column:3;justify-self:start}.chart-wrap{height:210px}.modal-foot{display:block}.right-actions{margin-top:9px}.shell{padding-left:12px;padding-right:12px}}
+@media print{
+  @page{size:A4 portrait;margin:10mm}
+  body{background:#fff;color:#000;font-size:10pt}
+  .shell,.actions,.nav,.filters,dialog,#chartDetail{display:none!important}
+  .view[hidden]{display:none!important}
+  #printPlan{display:block}
+  .print-page{display:grid;grid-template-columns:1fr 1fr;gap:8mm;page-break-after:always;break-after:page}
+  .print-page:last-child{page-break-after:auto;break-after:auto}
+  .print-week{border:1px solid #cbd5e1;border-radius:3mm;padding:3mm;break-inside:avoid}
+  .print-week h2{font-size:12pt;margin:0 0 2mm}
+  .print-entry{border-top:1px solid #e2e8f0;padding:2mm 0;break-inside:avoid}
+  .print-entry:first-of-type{border-top:none}
+  .print-entry strong{display:block;font-size:9.5pt}
+  .print-meta{color:#475569;font-size:8.5pt;margin-top:.5mm}
+  .print-description{display:block;margin-top:1mm;font-size:8.5pt;line-height:1.35;white-space:normal}
+}
+</style></head><body><main class="shell"><header><div><h1>Mein Trainingsplan</h1><p class="sub" id="range">Plan wird geladen …</p></div><div class="actions"><button class="btn primary" id="importBtn">Plan importieren</button><button class="btn" id="printBtn">Drucken / PDF</button></div></header>
+<nav class="nav" aria-label="Ansichten"><button class="btn active" data-view="week">Woche</button><button class="btn" data-view="all">Gesamt</button><button class="btn" data-view="development">Entwicklung</button></nav>
+<section class="view" id="view-week"><div class="week-nav"><button class="btn" id="prevWeek" aria-label="Vorherige Woche">‹ Zurück</button><div class="week-title"><strong id="weekLabel">Kalenderwoche</strong><span id="weekDates"></span></div><button class="btn" id="nextWeek" aria-label="Nächste Woche">Vor ›</button></div><div id="weekSummary"></div><div id="weekList"></div></section>
+<section class="view" id="view-all" hidden><div id="allSummary"></div><div class="filters"><div class="field"><label for="search">Suche</label><input class="input" id="search" type="search" placeholder="Einheit, Ziel oder Detail …"></div><div class="field"><label for="goalFilter">Trainingsziel</label><select class="input" id="goalFilter"><option value="">Alle Trainingsziele</option></select></div></div><div id="allList"></div></section>
+<section class="view" id="view-development" hidden><div class="panel"><div class="chart-head"><h2>Laufkilometer pro Woche</h2><span class="chart-summary" id="chartSummary"></span></div><div class="chart-wrap" id="chart" role="img" aria-label="Laufkilometer pro Woche für den gesamten Plan"></div><div class="chart-detail" id="chartDetail" aria-live="polite"></div></div></section>
+</main>
+<div id="printPlan"></div>
+<dialog class="dialog" id="importDialog"><div class="modal-head"><h2>Trainingsplan importieren</h2><button class="btn" id="closeDialog">Schließen</button></div><div class="modal-body"><p>Füge ein JSON-Array mit <strong>datum</strong>, <strong>sportart</strong>, <strong>kategorie</strong>, <strong>distanz_gesamt_km</strong> (optional), <strong>beschreibung</strong> und <strong>trainingsziel</strong> ein.</p><button class="btn" id="copySpecBtn" type="button">Import-Spezifikation kopieren</button><textarea id="jsonInput" spellcheck="false"></textarea><div class="status" id="importStatus" aria-live="polite"></div></div><div class="modal-foot"><div class="left-actions"><button class="btn" id="clearBtn">Leeren</button><button class="btn danger" id="resetBtn">Beispielplan</button></div><div class="right-actions"><button class="btn primary" id="saveBtn">Prüfen und übernehmen</button></div></div></dialog>
+<script>
+const SAMPLE=[
+{"Datum":"2026-12-14","Einheit_Typ":"Kraft A","Umfang_km":0,"Einheit_Detail":"Mobility + Core + leichte Kniebeugen + Wadenarbeit, ca. 45 min","Trainingsziel":"Regeneration","Bemerkung":""},
+{"Datum":"2026-12-15","Einheit_Typ":"Easy","Umfang_km":5,"Einheit_Detail":"5 km @ 5:30-6:00 min/km","Trainingsziel":"Regeneration","Bemerkung":"Nur bei ruhiger Plantarfaszie"},
+{"Datum":"2026-12-16","Einheit_Typ":"Rolle","Umfang_km":0,"Einheit_Detail":"45 min locker @ RPE 2-3","Trainingsziel":"Regeneration","Bemerkung":""},
+{"Datum":"2026-12-17","Einheit_Typ":"Ruhetag","Umfang_km":0,"Einheit_Detail":"Komplette Ruhe","Trainingsziel":"Regeneration","Bemerkung":""},
+{"Datum":"2026-12-18","Einheit_Typ":"Easy","Umfang_km":7,"Einheit_Detail":"7 km @ 5:15-5:40 min/km","Trainingsziel":"Aerobe Basis","Bemerkung":""},
+{"Datum":"2026-12-19","Einheit_Typ":"Kraft B","Umfang_km":0,"Einheit_Detail":"Step Ups + Reverse Lunges + Soleus + Core, ca. 45 min","Trainingsziel":"Robustheit","Bemerkung":""},
+{"Datum":"2026-12-20","Einheit_Typ":"Longrun","Umfang_km":10,"Einheit_Detail":"10 km @ 5:10-5:30 min/km","Trainingsziel":"Aerobe Basis","Bemerkung":""},
+{"Datum":"2026-12-21","Einheit_Typ":"Kraft A","Umfang_km":0,"Einheit_Detail":"Technikorientiert, moderate Last","Trainingsziel":"Kraftaufbau","Bemerkung":""},
+{"Datum":"2026-12-22","Einheit_Typ":"Easy+Strides","Umfang_km":9,"Einheit_Detail":"8 km @ 5:00-5:20 min/km + 4x15 s Strides","Trainingsziel":"Neuromuskulär","Bemerkung":""},
+{"Datum":"2026-12-23","Einheit_Typ":"Rolle","Umfang_km":0,"Einheit_Detail":"45 min locker @ RPE 2-3","Trainingsziel":"Regeneration","Bemerkung":""},
+{"Datum":"2026-12-24","Einheit_Typ":"Easy","Umfang_km":7,"Einheit_Detail":"7 km @ 5:05-5:25 min/km","Trainingsziel":"Aerobe Basis","Bemerkung":""},
+{"Datum":"2026-12-25","Einheit_Typ":"Ruhetag","Umfang_km":0,"Einheit_Detail":"Spaziergang und Mobility","Trainingsziel":"Regeneration","Bemerkung":""},
+{"Datum":"2026-12-26","Einheit_Typ":"Bergsprints","Umfang_km":8,"Einheit_Detail":"6 km locker + 6x20 s Bergsprints + 2 km Auslaufen","Trainingsziel":"Neuromuskulär","Bemerkung":""},
+{"Datum":"2026-12-27","Einheit_Typ":"Longrun","Umfang_km":13,"Einheit_Detail":"13 km @ 4:55-5:20 min/km","Trainingsziel":"Aerobe Basis","Bemerkung":""},
+{"Datum":"2026-12-28","Einheit_Typ":"Easy+Strides","Umfang_km":8,"Einheit_Detail":"8 km @ 5:00-5:20 min/km + 4x20 s Strides","Trainingsziel":"Neuromuskulär","Bemerkung":""},
+{"Datum":"2026-12-29","Einheit_Typ":"Ruhetag","Umfang_km":0,"Einheit_Detail":"Mobility und Dehnen","Trainingsziel":"Regeneration","Bemerkung":""},
+{"Datum":"2026-12-30","Einheit_Typ":"Aktivierung","Umfang_km":6,"Einheit_Detail":"4 km locker + 3x1 min @ ca. 3:50 min/km + 2 km Auslaufen","Trainingsziel":"Neuromuskulär","Bemerkung":""},
+{"Datum":"2026-12-31","Einheit_Typ":"Wettkampf","Umfang_km":10,"Einheit_Detail":"10 km Silvesterlauf, Zielbereich 38:30-39:00","Trainingsziel":"Wettkampf","Bemerkung":""},
+{"Datum":"2027-01-01","Einheit_Typ":"Ruhetag","Umfang_km":0,"Einheit_Detail":"Komplette Ruhe","Trainingsziel":"Regeneration","Bemerkung":""},
+{"Datum":"2027-01-02","Einheit_Typ":"Rolle","Umfang_km":0,"Einheit_Detail":"45 min locker @ RPE 2-3","Trainingsziel":"Regeneration","Bemerkung":""},
+{"Datum":"2027-01-03","Einheit_Typ":"Recovery","Umfang_km":6,"Einheit_Detail":"6 km @ 5:25-5:50 min/km","Trainingsziel":"Regeneration","Bemerkung":""},
+{"Datum":"2027-01-04","Einheit_Typ":"Kraft A","Umfang_km":0,"Einheit_Detail":"Kniebeuge + RDL + Wadenheben","Trainingsziel":"Kraftaufbau","Bemerkung":""},
+{"Datum":"2027-01-05","Einheit_Typ":"Easy","Umfang_km":9,"Einheit_Detail":"9 km @ 4:55-5:15 min/km","Trainingsziel":"Aerobe Basis","Bemerkung":""},
+{"Datum":"2027-01-06","Einheit_Typ":"Rolle","Umfang_km":0,"Einheit_Detail":"60 min locker @ RPE 2-3","Trainingsziel":"Aerobe Basis","Bemerkung":""},
+{"Datum":"2027-01-07","Einheit_Typ":"Easy+Strides","Umfang_km":10,"Einheit_Detail":"10 km @ 5:00 min/km + 4x20 s Strides","Trainingsziel":"Neuromuskulär","Bemerkung":""},
+{"Datum":"2027-01-08","Einheit_Typ":"Kraft B","Umfang_km":0,"Einheit_Detail":"Step Ups + Lunges + Soleus","Trainingsziel":"Robustheit","Bemerkung":""},
+{"Datum":"2027-01-09","Einheit_Typ":"Recovery","Umfang_km":6,"Einheit_Detail":"6 km @ 5:20-5:45 min/km","Trainingsziel":"Regeneration","Bemerkung":""},
+{"Datum":"2027-01-10","Einheit_Typ":"Longrun","Umfang_km":15,"Einheit_Detail":"15 km @ 4:55-5:20 min/km","Trainingsziel":"Aerobe Basis","Bemerkung":""},
+{"Datum":"2027-01-11","Einheit_Typ":"Kraft A","Umfang_km":0,"Einheit_Detail":"Progressive Laststeigerung","Trainingsziel":"Kraftaufbau","Bemerkung":""},
+{"Datum":"2027-01-12","Einheit_Typ":"Easy","Umfang_km":11,"Einheit_Detail":"11 km @ 4:50-5:10 min/km","Trainingsziel":"Aerobe Basis","Bemerkung":""},
+{"Datum":"2027-01-13","Einheit_Typ":"Rolle","Umfang_km":0,"Einheit_Detail":"60 min locker @ RPE 2-3","Trainingsziel":"Aerobe Basis","Bemerkung":""},
+{"Datum":"2027-01-14","Einheit_Typ":"Recovery","Umfang_km":7,"Einheit_Detail":"7 km @ 5:20-5:40 min/km","Trainingsziel":"Regeneration","Bemerkung":""},
+{"Datum":"2027-01-15","Einheit_Typ":"Kraft B","Umfang_km":0,"Einheit_Detail":"Soleus + Fußgewölbe + Stabilität","Trainingsziel":"Robustheit","Bemerkung":""},
+{"Datum":"2027-01-16","Einheit_Typ":"Easy+Strides","Umfang_km":8,"Einheit_Detail":"8 km @ 5:00 min/km + 6x20 s Strides","Trainingsziel":"Neuromuskulär","Bemerkung":""},
+{"Datum":"2027-01-17","Einheit_Typ":"Longrun","Umfang_km":17,"Einheit_Detail":"17 km @ 4:50-5:15 min/km","Trainingsziel":"Aerobe Basis","Bemerkung":""}
+].map(normalizeEntry);
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], storeKey='trainingsplan-v2';let data=load(),activeView='week',weekOffset=0;
+function normalizeEntry(v){if(!v||typeof v!=='object'||Array.isArray(v))return v;if('datum'in v)return{datum:v.datum,sportart:v.sportart,kategorie:v.kategorie,distanz_gesamt_km:v.distanz_gesamt_km??null,beschreibung:v.beschreibung,trainingsziel:v.trainingsziel};const category=String(v.Einheit_Typ??''),type=category.toLowerCase(),sport=Number(v.Umfang_km)>0?'Laufen':type.includes('rolle')?'Radfahren':type.includes('kraft')?'Krafttraining':type.includes('ruhe')?'Ruhetag':category;return{datum:v.Datum,sportart:sport,kategorie:category,distanz_gesamt_km:Number(v.Umfang_km)>0?Number(v.Umfang_km):null,beschreibung:v.Einheit_Detail,trainingsziel:v.Trainingsziel}}
+function load(){try{const x=JSON.parse(localStorage.getItem(storeKey));return Array.isArray(x)?x.map(normalizeEntry):SAMPLE}catch{return SAMPLE}}function esc(v){return String(v??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}function parseDate(s){const d=new Date(s+'T12:00:00');return isNaN(d)?null:d}function ymd(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}function monday(d){const x=new Date(d);x.setHours(12,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x}function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));t.setUTCDate(t.getUTCDate()+4-(t.getUTCDay()||7));const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return[t.getUTCFullYear(),Math.ceil((((t-y)/86400000)+1)/7)]}function fmt(d,o){return new Intl.DateTimeFormat('de-DE',o).format(d)}
+function color(t){t=(t||'').toLowerCase();if(t.includes('wettkampf'))return'#dc2626';if(t.includes('longrun'))return'#16a34a';if(t.includes('kraft'))return'#f59e0b';if(t.includes('rolle'))return'#06b6d4';if(t.includes('ruhetag'))return'#94a3b8';if(t.includes('recovery'))return'#38bdf8';if(t.includes('easy'))return'#2563eb';return'#7c3aed'}
+function validate(x){if(!Array.isArray(x))throw Error('Die oberste Ebene muss ein JSON-Array sein.');x=x.map(normalizeEntry);const keys=['datum','sportart','kategorie','beschreibung','trainingsziel'];x.forEach((v,i)=>{if(!v||typeof v!=='object'||Array.isArray(v))throw Error(`Eintrag ${i+1} ist kein Objekt.`);keys.forEach(k=>{if(typeof v[k]!=='string'||!v[k].trim())throw Error(`Eintrag ${i+1}: Feld „${k}“ fehlt oder ist leer.`)});if(!/^\d{4}-\d{2}-\d{2}$/.test(v.datum)||!parseDate(v.datum))throw Error(`Eintrag ${i+1}: ungültiges Datum.`);if(v.distanz_gesamt_km!==null&&(typeof v.distanz_gesamt_km!=='number'||v.distanz_gesamt_km<0))throw Error(`Eintrag ${i+1}: distanz_gesamt_km muss eine Zahl ab 0 oder null sein.`)});return x}
+function isRun(x){return String(x.sportart||'').trim().toLowerCase()==='laufen'}
+function distance(x){return Number(x.distanz_gesamt_km||0)}
+function isRestDay(x){const sport=String(x.sportart||'').trim().toLowerCase(),category=String(x.kategorie||'').trim().toLowerCase();return sport==='ruhetag'||sport==='rest'||category==='ruhetag'||category==='rest'}
+function trainingUnits(items){return items.filter(x=>!isRestDay(x))}
+function summary(items){const units=trainingUnits(items),runs=units.filter(isRun),km=runs.reduce((s,x)=>s+distance(x),0),rest=items.filter(isRestDay).length;return`<div class="stats"><div class="stat"><strong>${km.toLocaleString('de-DE')}</strong><span>Lauf-km</span></div><div class="stat"><strong>${rest}</strong><span>Ruhetage</span></div><div class="stat"><strong>${units.length}</strong><span>Einheiten gesamt</span></div><div class="stat"><strong>${runs.length}</strong><span>Laufeinheiten</span></div></div>`}
+function cards(items){if(!items.length)return'<div class="empty">Für diesen Zeitraum sind keine Einheiten vorhanden.</div>';const groups=new Map();items.forEach(x=>{const d=parseDate(x.datum),[y,w]=isoWeek(d),k=`${y}-${String(w).padStart(2,'0')}`;if(!groups.has(k))groups.set(k,{y,w,items:[]});groups.get(k).items.push(x)});return[...groups.values()].map(g=>`<section class="week"><div class="week-head"><h2>KW ${g.w} · ${g.y}</h2><div class="week-total">${g.items.filter(isRun).reduce((s,x)=>s+distance(x),0).toLocaleString('de-DE')} km</div></div><div class="list">${g.items.map(x=>{const d=parseDate(x.datum);return`<button class="session" type="button" aria-expanded="false" aria-label="${esc(x.sportart)} am ${fmt(d,{day:'2-digit',month:'2-digit',year:'numeric'})} – Details anzeigen"><div class="datebox"><span class="dow">${fmt(d,{weekday:'short'})}</span><span class="date">${fmt(d,{day:'2-digit',month:'2-digit'})}</span></div><div class="bar" style="--color:${color(x.kategorie)}"></div><div class="content"><h3>${esc(x.sportart)}</h3><div class="meta"><span class="chip">${esc(x.kategorie)}</span><span class="chip">${esc(x.trainingsziel)}</span></div><p class="session-description" hidden>${esc(x.beschreibung)}</p></div>${x.distanz_gesamt_km!==null&&distance(x)>0?`<div class="km">${distance(x).toLocaleString('de-DE')} km</div>`:''}</button>`}).join('')}</div></section>`).join('')}
+function updateGoals(){const cur=$('#goalFilter').value,goals=[...new Set(data.map(x=>x.trainingsziel).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'));$('#goalFilter').innerHTML='<option value="">Alle Trainingsziele</option>'+goals.map(g=>`<option value="${esc(g)}">${esc(g)}</option>`).join('');if(goals.includes(cur))$('#goalFilter').value=cur}
+function render(){const sorted=[...data].sort((a,b)=>a.datum.localeCompare(b.datum)),dates=sorted.map(x=>parseDate(x.datum)).filter(Boolean);$('#range').textContent=dates.length?`${fmt(dates[0],{day:'2-digit',month:'2-digit',year:'numeric'})} bis ${fmt(dates.at(-1),{day:'2-digit',month:'2-digit',year:'numeric'})}`:'Kein Plan geladen';const start=addDays(monday(new Date()),weekOffset*7),end=addDays(start,6),week=sorted.filter(x=>x.datum>=ymd(start)&&x.datum<=ymd(end)),iw=isoWeek(start);$('#weekLabel').textContent=`KW ${iw[1]} · ${iw[0]}`;$('#weekDates').textContent=`${fmt(start,{day:'2-digit',month:'2-digit',year:'numeric'})} bis ${fmt(end,{day:'2-digit',month:'2-digit',year:'numeric'})}`;$('#weekSummary').innerHTML=summary(week);$('#weekList').innerHTML=cards(week);const term=$('#search').value.toLowerCase(),goal=$('#goalFilter').value,all=sorted.filter(x=>(!goal||x.trainingsziel===goal)&&(!term||Object.values(x).join(' ').toLowerCase().includes(term)));$('#allSummary').innerHTML=summary(sorted);$('#allList').innerHTML=cards(all);if(activeView==='development')drawChart()}
+function setView(v){activeView=v;$$('.view').forEach(x=>x.hidden=x.id!==`view-${v}`);$$('.nav .btn').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='development')requestAnimationFrame(drawChart)}
+function weekSeries(){const dates=data.map(x=>parseDate(x.datum)).filter(Boolean).sort((a,b)=>a-b);if(!dates.length)return[];const out=[];for(let d=monday(dates[0]),last=monday(dates.at(-1));d<=last;d=addDays(d,7)){const we=addDays(d,6),items=data.filter(x=>x.datum>=ymd(d)&&x.datum<=ymd(we)&&isRun(x)),week=isoWeek(d);out.push({start:d,end:we,label:`${String(week[1]).padStart(2,'0')}/${String(week[0]).slice(-2)}`,km:items.reduce((a,x)=>a+distance(x),0)})}return out}
+function drawChart(){
+ const host=$('#chart'),a=weekSeries();
+ $('#chartDetail').className='chart-detail';
+ $('#chartDetail').textContent='';
+ const W=760,H=230,p={l:42,r:12,t:16,b:42};
+ const maxRaw=Math.max(0,...a.map(v=>v.km));
+ const max=Math.max(10,Math.ceil(maxRaw/10)*10);
+ $('#chartSummary').textContent=a.length?`${a.length} Wochen · max. ${maxRaw.toLocaleString('de-DE')} km`:'Keine Daten';
+ const escXml=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+ if(!a.length){host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet"><text class="chart-empty" x="${W/2}" y="${H/2}" text-anchor="middle">Bitte gültigen Zeitraum wählen.</text></svg>`;return}
+ const plotW=W-p.l-p.r,plotH=H-p.t-p.b;
+ const px=i=>p.l+(a.length===1?plotW/2:i*plotW/(a.length-1));
+ const py=v=>p.t+plotH-(Number(v||0)/max)*plotH;
+ let svg=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">`;
+ for(let i=0;i<=4;i++){const y=p.t+plotH*i/4,val=Math.round(max*(1-i/4));svg+=`<line class="chart-grid" x1="${p.l}" y1="${y}" x2="${W-p.r}" y2="${y}"/><text class="chart-axis" x="${p.l-8}" y="${y+4}" text-anchor="end">${val}</text>`}
+ const every=Math.max(1,Math.ceil(a.length/7));a.forEach((v,i)=>{if(i%every===0||i===a.length-1)svg+=`<text class="chart-axis" x="${px(i)}" y="${H-13}" text-anchor="middle">${escXml(v.label)}</text>`});
+ const planned=a.map((v,i)=>`${px(i)},${py(v.km)}`).join(' ');svg+=`<polyline class="chart-plan" points="${planned}"/>`;
+ a.forEach((v,i)=>{const range=`${fmt(v.start,{day:'2-digit',month:'2-digit',year:'numeric'})} bis ${fmt(v.end,{day:'2-digit',month:'2-digit',year:'numeric'})}`;svg+=`<circle class="chart-dot-plan" cx="${px(i)}" cy="${py(v.km)}" r="5"><title>KW ${escXml(v.label)}, ${escXml(range)}: ${v.km} km</title></circle><circle class="chart-point-hit" data-chart-index="${i}" cx="${px(i)}" cy="${py(v.km)}" r="13" role="button" tabindex="0" aria-label="${escXml(`KW ${v.label}, ${range}, ${v.km} Kilometer`)}"/>`});
+ host.innerHTML=svg+'</svg>';
+}
+document.addEventListener('click',e=>{const card=e.target.closest('.session');if(!card)return;const description=card.querySelector('.session-description');description.hidden=!description.hidden;card.setAttribute('aria-expanded',String(!description.hidden));card.setAttribute('aria-label',`${card.querySelector('h3').textContent} – ${description.hidden?'Details anzeigen':'Details ausblenden'}`)});
+document.addEventListener('click',e=>{const point=e.target.closest('.chart-point-hit');if(!point)return;const v=weekSeries()[Number(point.dataset.chartIndex)];if(!v)return;const range=`${fmt(v.start,{day:'2-digit',month:'2-digit',year:'numeric'})} bis ${fmt(v.end,{day:'2-digit',month:'2-digit',year:'numeric'})}`;const detail=$('#chartDetail');detail.textContent=`KW ${v.label.slice(0,2)} · ${range} — ${v.km.toLocaleString('de-DE')} Wochenkilometer`;detail.className='chart-detail visible'});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.chart-point-hit')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+$('#prevWeek').onclick=()=>{weekOffset--;render()};
+$('#nextWeek').onclick=()=>{weekOffset++;render()};
+$$('.nav .btn').forEach(b=>b.onclick=()=>{if(b.dataset.view==='week')weekOffset=0;setView(b.dataset.view);render()});
+$('#search').oninput=render;
+$('#goalFilter').onchange=render;
+function buildPrintPlan(){
+ const sorted=[...data].sort((a,b)=>a.datum.localeCompare(b.datum)),groups=new Map();
+ sorted.forEach(x=>{const d=parseDate(x.datum),[y,w]=isoWeek(d),key=`${y}-${String(w).padStart(2,'0')}`;if(!groups.has(key))groups.set(key,{y,w,start:monday(d),items:[]});groups.get(key).items.push(x)});
+ const weeks=[...groups.values()];
+ let pages='';
+ for(let i=0;i<weeks.length;i+=2){
+  pages+=`<section class="print-page">`;
+  for(const g of [weeks[i],weeks[i+1]].filter(Boolean)){
+   pages+=`<section class="print-week"><h2>KW ${g.w} · ${g.y}</h2>`;
+   g.items.forEach(x=>{
+    const d=parseDate(x.datum);
+    const distanceText=x.distanz_gesamt_km!==null&&distance(x)>0?` · ${distance(x).toLocaleString('de-DE')} km`:'';
+    pages+=`<article class="print-entry"><strong>${fmt(d,{weekday:'short',day:'2-digit',month:'2-digit'})} – ${esc(x.sportart)}${distanceText}</strong><div class="print-meta">${esc(x.kategorie)} · ${esc(x.trainingsziel)}</div><div class="print-description">${esc(x.beschreibung)}</div></article>`;
+   });
+   pages+='</section>';
+  }
+  pages+='</section>';
+ }
+ $('#printPlan').innerHTML=pages;
+}
+$('#printBtn').onclick=()=>{buildPrintPlan();print()};
+const IMPORT_SPECIFICATION=`Trainingsplan Format:
+[
+  {
+    "datum": "YYYY-MM-DD",
+    "sportart": "Laufen",
+    "kategorie": "Easy",
+    "distanz_gesamt_km": 5,
+    "beschreibung": "5 km bei 5:30-6:00 min/km",
+    "trainingsziel": "Aerobe Basis"
+  }
+]
+
+datum: YYYY-MM-DD
+sportart: nicht-leerer String
+kategorie: nicht-leerer String
+distanz_gesamt_km: Zahl ab 0 oder null
+beschreibung: nicht-leerer String
+trainingsziel: nicht-leerer String
+JSON-Array erforderlich.`;
+$('#importBtn').onclick=()=>{$('#jsonInput').value=JSON.stringify(data,null,2);$('#importStatus').textContent='';$('#importDialog').showModal()};
+$('#closeDialog').onclick=()=>$('#importDialog').close();
+$('#clearBtn').onclick=()=>{$('#jsonInput').value='';$('#jsonInput').focus();$('#importStatus').textContent=''};
+$('#resetBtn').onclick=()=>{$('#jsonInput').value=JSON.stringify(SAMPLE,null,2);$('#importStatus').className='status ok';$('#importStatus').textContent='Beispielplan eingesetzt.'};
+$('#copySpecBtn').onclick=async()=>{const show=message=>{$('#importStatus').className='status ok';$('#importStatus').textContent=message};try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(IMPORT_SPECIFICATION)}else{const helper=document.createElement('textarea');helper.value=IMPORT_SPECIFICATION;helper.setAttribute('readonly','');helper.style.position='fixed';helper.style.opacity='0';document.body.appendChild(helper);helper.select();if(!document.execCommand('copy'))throw Error('Kopieren nicht möglich');helper.remove()}show('Spezifikation in die Zwischenablage kopiert.')}catch(e){show('Kopieren nicht möglich. Bitte Browser-Berechtigung prüfen.');$('#importStatus').className='status bad'}};
+$('#saveBtn').onclick=()=>{try{data=validate(JSON.parse($('#jsonInput').value));localStorage.setItem(storeKey,JSON.stringify(data));$('#importStatus').className='status ok';$('#importStatus').textContent=`${data.length} Einträge übernommen.`;updateGoals();render();setTimeout(()=>$('#importDialog').close(),500)}catch(e){$('#importStatus').className='status bad';$('#importStatus').textContent=e.message}};
+addEventListener('resize',()=>{if(activeView==='development')drawChart()});
+updateGoals();render();
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script></body></html>
