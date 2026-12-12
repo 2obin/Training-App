@@ -10,11 +10,20 @@ html{scrollbar-gutter:stable}
 .chart-detail{display:none;margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px;font-weight:700}
 .chart-detail.visible{display:block}
 #printPlan{display:none}
+.print-fallback{padding:0}
+.print-fallback .shell{display:none}
+.print-fallback #printPlan{display:block;padding:12px}
+.print-fallback-toolbar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:var(--card);border-bottom:1px solid var(--line)}
+.print-fallback-toolbar span{font-size:13px;color:var(--muted);font-weight:700}
+.print-fallback-toolbar .actions{display:flex;gap:6px}
+.print-fallback-toolbar[hidden]{display:none}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(30px + env(safe-area-inset-bottom))}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:980px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 14px 28px}header{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}h1{font-size:clamp(28px,6vw,42px);line-height:1.05;margin:0 0 7px;letter-spacing:-.03em}.sub{color:var(--muted);margin:0}.actions,.nav,.filters,.modal-foot{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;padding:10px 13px;font-weight:750}.btn.primary,.btn.active{background:var(--accent);border-color:var(--accent);color:white}.btn.danger{color:var(--danger)}.nav{margin:20px 0}.nav .btn{flex:1;min-width:120px}.view[hidden]{display:none}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:14px}.stat strong{display:block;font-size:23px}.stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.045em;font-weight:800}.filters{margin:14px 0}.field{flex:1;min-width:180px}.field label{display:block;color:var(--muted);font-size:12px;font-weight:800;margin:0 0 5px 3px}.input{width:100%;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:13px;padding:11px 13px}.week{margin-top:24px}.week-head{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--line);padding:0 2px 9px;margin-bottom:10px}.week-head h2{margin:0;font-size:20px}.week-total{color:var(--muted);font-weight:700;font-size:14px}.list{display:grid;gap:10px}.session{display:grid;grid-template-columns:86px 6px 1fr auto;gap:13px;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:14px;box-shadow:var(--shadow);width:100%;text-align:left;color:var(--text);font:inherit}.datebox{display:flex;flex-direction:column;justify-content:center}.dow{font-weight:850;font-size:13px;text-transform:uppercase;color:var(--muted)}.date{font-size:18px;font-weight:900}.bar{border-radius:99px;background:var(--color,#7c3aed)}.content h3{margin:0 0 5px;font-size:18px}.meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.chip{background:var(--accent2);padding:5px 8px;border-radius:999px;font-size:12px;font-weight:750}.session-description{margin:12px 0 0;color:var(--muted);font-weight:400}.km{font-weight:900;white-space:nowrap;align-self:start;background:var(--bg);padding:7px 9px;border-radius:10px}.empty{text-align:center;color:var(--muted);padding:42px 15px;background:var(--card);border:1px dashed var(--line);border-radius:17px}.panel{padding:16px}.chart-wrap{position:relative;width:100%;height:230px;overflow:hidden}.chart-wrap svg{display:block;width:100%;height:100%}.chart-grid{stroke:var(--line);stroke-width:1}.chart-axis{fill:var(--muted);font-size:11px}.chart-plan{fill:none;stroke:#2563eb;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chart-dot-plan{fill:#2563eb}.chart-empty{fill:var(--muted);font-size:13px}.week-nav{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:14px 0}.week-title{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.week-title strong{display:block;font-size:17px}.week-title span{display:block;color:var(--muted);font-size:13px;margin-top:2px}.chart-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}.chart-head h2{font-size:18px;margin:0}.chart-summary{color:var(--muted);font-size:13px;font-weight:700}.dialog{border:none;border-radius:20px;background:var(--card);color:var(--text);width:min(720px,calc(100% - 24px));padding:0;box-shadow:0 25px 80px rgba(0,0,0,.35)}.dialog::backdrop{background:rgba(2,6,23,.66);backdrop-filter:blur(4px)}.modal-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}.modal-head h2{margin:0}.modal-body{padding:18px 20px}.modal-body p{margin-top:0;color:var(--muted)}.modal-body #copySpecBtn{display:block;margin-bottom:10px}textarea{width:100%;min-height:320px;resize:vertical;border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--text);padding:12px;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace}.modal-foot{justify-content:space-between;padding:16px 20px;border-top:1px solid var(--line)}.left-actions,.right-actions{display:flex;gap:8px;flex-wrap:wrap}.status{min-height:22px;margin-top:8px;font-size:14px;font-weight:700}.ok{color:var(--green)}.bad{color:var(--danger)}
 @media(max-width:680px){header{display:block}.actions{margin-top:12px}.stats{grid-template-columns:repeat(2,1fr)}.session{grid-template-columns:69px 5px 1fr}.km{grid-column:3;justify-self:start}.chart-wrap{height:210px}.modal-foot{display:block}.right-actions{margin-top:9px}.shell{padding-left:12px;padding-right:12px}}
 @media print{
   @page{size:A4 portrait;margin:10mm}
   body{background:#fff;color:#000;font-size:10pt}
+  .print-fallback-toolbar{display:none!important}
+  body.print-fallback .shell{display:none!important}
   .shell,.actions,.nav,.filters,dialog,#chartDetail{display:none!important}
   .view[hidden]{display:none!important}
   #printPlan{display:block}
@@ -35,6 +44,13 @@ html{scrollbar-gutter:stable}
 <section class="view" id="view-development" hidden><div class="panel"><div class="chart-head"><h2>Laufkilometer pro Woche</h2><span class="chart-summary" id="chartSummary"></span></div><div class="chart-wrap" id="chart" role="img" aria-label="Laufkilometer pro Woche für den gesamten Plan"></div><div class="chart-detail" id="chartDetail" aria-live="polite"></div></div></section>
 </main>
 <div id="printPlan"></div>
+<div class="print-fallback-toolbar" id="printFallback" hidden>
+  <span>Druckansicht</span>
+  <div class="actions">
+    <button class="btn" id="closePrintFallback" type="button">Zurück</button>
+    <button class="btn" id="openPrintInBrowser" type="button">In Safari öffnen</button>
+  </div>
+</div>
 <dialog class="dialog" id="importDialog"><div class="modal-head"><h2>Trainingsplan importieren</h2><button class="btn" id="closeDialog">Schließen</button></div><div class="modal-body"><p>Füge ein JSON-Array mit <strong>datum</strong>, <strong>sportart</strong>, <strong>kategorie</strong>, <strong>distanz_gesamt_km</strong> (optional), <strong>beschreibung</strong> und <strong>trainingsziel</strong> ein.</p><button class="btn" id="copySpecBtn" type="button">Import-Spezifikation kopieren</button><textarea id="jsonInput" spellcheck="false"></textarea><div class="status" id="importStatus" aria-live="polite"></div></div><div class="modal-foot"><div class="left-actions"><button class="btn" id="clearBtn">Leeren</button><button class="btn danger" id="resetBtn">Beispielplan</button></div><div class="right-actions"><button class="btn primary" id="saveBtn">Prüfen und übernehmen</button></div></div></dialog>
 <script>
 const SAMPLE=[
@@ -137,7 +153,35 @@ function buildPrintPlan(){
  }
  $('#printPlan').innerHTML=pages;
 }
-$('#printBtn').onclick=()=>{buildPrintPlan();print()};
+function isIosApp(){
+ const ios=/iPad|iPhone|iPod/.test(navigator.userAgent);
+ const ipadDesktop=navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+ const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ return (ios||ipadDesktop)&&standalone;
+}
+function openPrintFallback(){
+ document.body.classList.add('print-fallback');
+ $('#printFallback').hidden=false;
+ window.scrollTo(0,0);
+}
+function closePrintFallback(){
+ document.body.classList.remove('print-fallback');
+ $('#printFallback').hidden=true;
+}
+$('#printBtn').onclick=()=>{
+ buildPrintPlan();
+ if(isIosApp()){
+  openPrintFallback();
+  return;
+ }
+ if(typeof window.print==='function'){
+  requestAnimationFrame(()=>setTimeout(()=>window.print(),50));
+ }else{
+  openPrintFallback();
+ }
+};
+$('#closePrintFallback').onclick=closePrintFallback;
+$('#openPrintInBrowser').onclick=()=>window.open(location.href,'_blank');
 const IMPORT_SPECIFICATION=`Trainingsplan Format:
 [
   {
