@@ -17,6 +17,23 @@ html{scrollbar-gutter:stable}
 @media(max-width:680px){header{display:block}.actions{margin-top:12px}.stats{grid-template-columns:repeat(2,1fr)}.session{grid-template-columns:69px 5px 1fr}.km{grid-column:3;justify-self:start}.chart-wrap{height:210px}.modal-foot{display:block}.right-actions{margin-top:9px}.shell{padding-left:12px;padding-right:12px}}
 .plan-bar{display:block;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:14px;margin:0 0 16px;box-shadow:var(--shadow)}.plan-bar .field{min-width:0}.plan-select-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.plan-active{color:var(--muted);font-size:13px;font-weight:700;margin:5px 0 0 3px}.plan-actions{display:flex}.session-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.edit-unit[hidden]{display:none}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.form-grid .field.full{grid-column:1/-1}.plan-list{display:grid;gap:8px}.plan-list-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}.plan-list-item strong{overflow-wrap:anywhere}.plan-list-actions{display:flex;gap:8px;flex:none}.export-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.export-actions .btn{min-height:46px}.chart-bar{stroke:var(--card);stroke-width:1}.dialog textarea{min-height:260px}.modal-body .field{margin-bottom:12px}
 @media(max-width:520px){.form-grid{grid-template-columns:1fr}.form-grid .field.full{grid-column:auto}.session-row{grid-template-columns:minmax(0,1fr) auto}.plan-list-item{align-items:flex-start}.plan-list-actions{flex-direction:column}.export-actions .btn{padding:9px 7px}}
+</style>
+<style>
+header{display:block}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;margin-top:12px}
+.actions .btn{min-width:0}
+.nav .btn{min-width:0}
+.week-nav{grid-template-columns:46px minmax(0,1fr) 46px;gap:8px}
+.week-nav .btn{min-width:0;padding:9px 3px;font-size:13px}
+.week-title{min-width:0;padding:9px 5px}
+.week-title span{white-space:nowrap;font-size:clamp(10px,2.8vw,13px)}
+.session-row{display:block;position:relative}
+.session-row .session{width:100%}
+.session-row .edit-unit{position:absolute;right:10px;bottom:10px;z-index:1;padding:5px 8px;line-height:1}
+.session-description{padding-right:38px}
+.bar.rest-bar{background:transparent;border:1px solid var(--line);border-radius:99px}
+.chart-rest{fill:none;stroke:var(--muted);stroke-width:1.5}
+@media(max-width:680px){header{display:block}.actions{display:grid}}
 </style></head><body><main class="shell"><section class="plan-bar" aria-label="Aktiven Trainingsplan"><div class="field"><label for="planSelect">Plan auswählen</label><div class="plan-select-row"><select class="input" id="planSelect"></select><div class="plan-actions"><button class="btn" id="managePlansBtn" type="button" aria-label="Pläne verwalten" title="Pläne verwalten">⚙</button></div></div><p class="plan-active" id="activePlanName" aria-live="polite"></p></div></section><header><div><h1 id="pageTitle">Mein Trainingsplan</h1><p class="sub" id="range">Plan wird geladen …</p></div><div class="actions"><button class="btn primary" id="importBtn">Plan importieren</button><button class="btn" id="exportBtn" type="button">Plan exportieren</button></div></header>
 <nav class="nav" aria-label="Ansichten"><button class="btn active" data-view="week">Woche</button><button class="btn" data-view="all">Gesamt</button><button class="btn" data-view="development">Entwicklung</button></nav>
 <section class="view" id="view-week"><div class="week-nav"><button class="btn" id="prevWeek" aria-label="Vorherige Woche">‹ Zurück</button><div class="week-title"><strong id="weekLabel">Kalenderwoche</strong><span id="weekDates"></span></div><button class="btn" id="nextWeek" aria-label="Nächste Woche">Vor ›</button></div><div id="weekSummary"></div><div id="weekList"></div></section>
@@ -173,4 +190,60 @@ $('#editForm').onsubmit=e=>{e.preventDefault();const date=$('#editDate').value,o
 addEventListener('resize',()=>{if(activeView==='development')drawChart()});
 refreshPlanSelector();refreshPlanList();updateGoals();updateSports();render();
 if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+<script>
+function sportColor(sport){
+ const sports=[...new Set(data.map(entry=>String(entry.sportart||'').trim()).filter(name=>name&&!['ruhetag','rest'].includes(name.toLowerCase())))].sort((a,b)=>a.localeCompare(b,'de'));
+ const index=sports.indexOf(String(sport||'').trim());
+ return `hsl(${Math.round(Math.max(index,0)*137.508)%360} 65% 48%)`;
+}
+cards=function(items){
+ if(!items.length)return'<div class="empty">Für diesen Zeitraum sind keine Einheiten vorhanden.</div>';
+ const groups=new Map();
+ items.forEach(entry=>{const date=parseDate(entry.datum),[year,week]=isoWeek(date),key=`${year}-${String(week).padStart(2,'0')}`;if(!groups.has(key))groups.set(key,{year,week,items:[]});groups.get(key).items.push(entry)});
+ return [...groups.values()].map(group=>`<section class="week"><div class="week-head"><h2>KW ${group.week} · ${group.year}</h2><div class="week-total">${group.items.filter(isRun).reduce((sum,entry)=>sum+distance(entry),0).toLocaleString('de-DE')} km</div></div><div class="list">${group.items.map(entry=>{
+  const date=parseDate(entry.datum),index=data.indexOf(entry),rest=isRestDay(entry),details=[entry.distanz_gesamt_km!==null&&distance(entry)>0?`${distance(entry).toLocaleString('de-DE')} km`:null,Number(entry.dauer_einheit)>0?`${entry.dauer_einheit} min`:null].filter(Boolean).join(' · ');
+  return `<div class="session-row"><button class="session" type="button" data-entry-index="${index}" aria-expanded="false" aria-label="${esc(entry.sportart)} am ${fmt(date,{day:'2-digit',month:'2-digit',year:'numeric'})} – Details anzeigen"><div class="datebox"><span class="dow">${fmt(date,{weekday:'short'})}</span><span class="date">${fmt(date,{day:'2-digit',month:'2-digit'})}</span></div><div class="bar${rest?' rest-bar':''}"${rest?'':` style="--color:${sportColor(entry.sportart)}"`}></div><div class="content"><h3>${esc(entry.sportart)}</h3><div class="meta"><span class="chip">${esc(entry.kategorie)}</span><span class="chip">${esc(entry.trainingsziel)}</span></div><p class="session-description" hidden>${esc(entry.beschreibung)}</p></div>${details?`<div class="km">${details}</div>`:''}</button><button class="btn edit-unit" type="button" data-entry-index="${index}" hidden aria-label="Einheit bearbeiten" title="Einheit bearbeiten">⚙</button></div>`
+ }).join('')}</div></section>`).join('');
+};
+const originalDrawChart=drawChart;
+drawChart=function(){
+ originalDrawChart();
+ const series=weekSeries(),bars=$$('#chart .chart-bar');
+ let barIndex=0;
+ series.forEach(week=>{
+  const segments=Object.entries(week.sportMinutes).sort((a,b)=>b[1]-a[1]);
+  segments.forEach(([sport])=>{if(bars[barIndex])bars[barIndex++].setAttribute('fill',sportColor(sport))});
+ });
+ if($('#chartMetric').value!=='time'||!series.length)return;
+ const svg=$('#chart svg'),namespace='http://www.w3.org/2000/svg',plotW=760-42-12,plotH=230-16-42,slot=plotW/series.length,width=Math.min(36,slot*.62),bottom=16+plotH;
+ series.forEach((week,index)=>{
+  if(!data.some(entry=>isRestDay(entry)&&entry.datum>=ymd(week.start)&&entry.datum<=ymd(week.end)))return;
+  const marker=document.createElementNS(namespace,'rect');
+  marker.setAttribute('class','chart-rest');
+  marker.setAttribute('x',String(42+(index+.5)*slot-width/2));
+  marker.setAttribute('y',String(bottom-3));
+  marker.setAttribute('width',String(width));
+  marker.setAttribute('height','3');
+  svg.insertBefore(marker,svg.querySelector('.chart-point-hit'));
+ });
+};
+let selectedSession=null;
+document.addEventListener('click',event=>{
+ if(event.target.closest('.edit-unit'))return;
+ const card=event.target.closest('.session');
+ if(!card)return;
+ if(selectedSession&&selectedSession!==card){
+  const description=selectedSession.querySelector('.session-description');
+  if(description)description.hidden=true;
+  selectedSession.setAttribute('aria-expanded','false');
+  selectedSession.closest('.session-row')?.querySelector('.edit-unit')?.setAttribute('hidden','');
+ }
+ selectedSession=card.getAttribute('aria-expanded')==='true'?card:null;
+});
+const originalRender=render;
+render=function(){originalRender();selectedSession=null};
+$('#prevWeek').textContent='<<';
+$('#nextWeek').textContent='>>';
+render();
 </script></body></html>
