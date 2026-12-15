@@ -20,79 +20,62 @@ enhancementStyles.textContent = `
     outline-offset: 2px;
   }
   .session-description {
-    grid-column: 1 / -1;
-    grid-row: 3;
-    margin: 4px 0 0;
-    padding: 0 8px;
-    white-space: normal;
+    margin: 10px 0 0;
+    padding: 0;
+    white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
-  .session[aria-expanded="true"] .content {
-    grid-column: 2 / -1;
-    grid-row: 1;
-    padding-right: 0;
-  }
-  .session[aria-expanded="true"] .meta {
-    grid-column: 2 / -1;
-    grid-row: 2;
-    margin-top: 0;
-  }
-  .session[aria-expanded="true"] .session-description {
-    grid-column: 2 / -1;
-    grid-row: 3;
-    padding-right: 0;
-  }
   .session-row .edit-unit {
-    top: 15px;
+    top: 10px;
     right: 10px;
     bottom: auto;
+    font-size: 22px;
   }
   .session .content {
-    grid-column: 2 / -1;
-    grid-row: 1;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
     min-width: 0;
   }
   .session {
     grid-template-columns: 5px minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .session .bar {
+    margin-block: -14px;
   }
   .session-heading {
-    display: flex;
-    grid-column: 1 / -1;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 5px 8px;
-    min-width: 0;
+    display: flow-root;
   }
   .session-heading h3 {
-    flex: 1 1 60%;
     min-width: 0;
     margin: 0;
+    line-height: 26px;
     overflow-wrap: anywhere;
   }
-  .session-heading--wrapped h3 {
-    flex-basis: 100%;
-  }
   .session-heading .km {
-    flex: 0 0 auto;
-    margin-right: 40px;
-    align-self: center;
-  }
-  .session-heading--wrapped .km {
-    flex-basis: calc(100% - 40px);
-    margin-right: 40px;
-  }
-  .session .meta {
-    grid-column: 1 / -1;
-    width: 100%;
-    margin-top: 4px;
+    float: right;
+    margin-left: 8px;
+    flex-wrap: nowrap;
   }
   .session[aria-expanded="true"] .session-heading {
-    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
   }
-  .session[aria-expanded="true"] .meta {
-    padding-right: 0;
+  .session[aria-expanded="true"] .session-heading h3 {
+    order: -1;
+    width: 100%;
+    padding-right: 38px;
+  }
+  .session[aria-expanded="true"] .session-heading .km {
+    float: none;
+    margin-left: 0;
+  }
+  .session .meta {
+    margin-top: 6px;
+  }
+  .session .chip {
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
   .week[hidden],
   .day-row[hidden],
@@ -111,11 +94,17 @@ enhancementStyles.textContent = `
     margin: 0;
     padding: 9px;
   }
-  .plan-management-actions button:nth-child(2) {
+  .plan-management-actions .btn {
     font-size: 12px;
     letter-spacing: -.02em;
     white-space: nowrap;
   }
+  .plan-name { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .plan-dot { width: 10px; height: 10px; border-radius: 50%; background: #98a2b3; flex: none; }
+  .plan-dot.active { background: var(--green); }
+  .chart-date-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 0 0 14px; }
+  .chart-date-filters .field { min-width: 0; }
+  .chart-date-filters .input { min-width: 0; }
   .plan-list[hidden] {
     display: none;
   }
@@ -157,11 +146,6 @@ enhancementStyles.textContent = `
   .merge-panel .status {
     margin-bottom: 8px;
   }
-  @media (max-width: 520px) {
-    .session-heading .km {
-      margin-right: 36px;
-    }
-  }
 `;
 document.head.append(enhancementStyles);
 
@@ -199,10 +183,6 @@ function applyDisplayEnhancements() {
   });
 
   document.querySelectorAll('.session').forEach(session => {
-    const description = session.querySelector('.session-description');
-    if (description && description.parentElement !== session) session.append(description);
-
-    const meta = session.querySelector('.meta');
     const content = session.querySelector('.content');
     let heading = content?.querySelector('.session-heading');
     if (content && !heading) {
@@ -210,19 +190,10 @@ function applyDisplayEnhancements() {
       heading.className = 'session-heading';
       const title = content.querySelector('h3');
       const metrics = session.querySelector('.km');
-      if (title) heading.append(title);
       if (metrics) heading.append(metrics);
+      if (title) heading.append(title);
       content.prepend(heading);
     }
-    if (heading) updateSessionHeadingLayout(session, heading);
-    if (meta && content && session.getAttribute('aria-expanded') === 'true') {
-      session.append(meta);
-    } else if (meta && content && meta.parentElement !== content) {
-      content.append(meta);
-    }
-
-    const editButton = session.closest('.session-row')?.querySelector('.edit-unit');
-    if (editButton && !editButton.hidden) alignEditButton(session, editButton);
   });
 
   document.querySelectorAll('#weekList, #allList').forEach(host => {
@@ -258,49 +229,6 @@ function applyDisplayEnhancements() {
       host.append(empty);
     }
   });
-}
-
-function alignEditButton(session, editButton) {
-  const metrics = session.querySelector('.km');
-  const heading = session.querySelector('.session-heading');
-  const metric = metrics?.querySelector('.metric');
-  if (!metric && !heading) return;
-  const targetBounds = (metric || heading).getBoundingClientRect();
-  const rowBounds = session.closest('.session-row').getBoundingClientRect();
-  const top = !metric && heading.classList.contains('session-heading--wrapped')
-    ? targetBounds.bottom - rowBounds.top + 5
-    : targetBounds.top - rowBounds.top + (targetBounds.height - editButton.offsetHeight) / 2;
-  editButton.style.top = `${top}px`;
-}
-
-function updateSessionHeadingLayout(session, heading = session.querySelector('.session-heading')) {
-  const title = heading?.querySelector('h3');
-  if (!title || !heading.clientWidth) return;
-
-  const probe = title.cloneNode(false);
-  probe.textContent = title.textContent;
-  Object.assign(probe.style, {
-    position: 'fixed',
-    visibility: 'hidden',
-    width: 'max-content',
-    maxWidth: 'none',
-    whiteSpace: 'nowrap',
-    flex: 'none',
-    fontFamily: getComputedStyle(title).fontFamily,
-    fontSize: getComputedStyle(title).fontSize,
-    fontWeight: getComputedStyle(title).fontWeight,
-    letterSpacing: getComputedStyle(title).letterSpacing
-  });
-  document.body.append(probe);
-  const titleWidth = probe.getBoundingClientRect().width;
-  probe.remove();
-
-  const metrics = heading.querySelector('.km');
-  const metricsWidth = metrics ? metrics.getBoundingClientRect().width + 48 : 0;
-  heading.classList.toggle('session-heading--wrapped', titleWidth + metricsWidth > heading.clientWidth);
-
-  const editButton = session.closest('.session-row')?.querySelector('.edit-unit');
-  if (editButton && !editButton.hidden) alignEditButton(session, editButton);
 }
 
 const originalRenderWithSessionState = render;
@@ -453,26 +381,6 @@ $('#saveMergedPlan').addEventListener('click', () => {
     status.className = 'status bad';
     status.textContent = error.message || 'Der neue Trainingsplan konnte nicht gespeichert werden.';
   }
-});
-
-document.addEventListener('click', event => {
-  const session = event.target.closest('.session');
-  if (!session) return;
-  const meta = session.querySelector('.meta');
-  const content = session.querySelector('.content');
-  if (!meta || !content) return;
-  if (session.getAttribute('aria-expanded') === 'true') session.append(meta);
-  else content.append(meta);
-  requestAnimationFrame(() => {
-    const editButton = session.closest('.session-row')?.querySelector('.edit-unit');
-    if (editButton && !editButton.hidden) alignEditButton(session, editButton);
-  });
-});
-
-addEventListener('resize', () => {
-  document.querySelectorAll('.session').forEach(session => {
-    updateSessionHeadingLayout(session);
-  });
 });
 
 render();
