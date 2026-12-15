@@ -41,13 +41,9 @@ enhancementStyles.textContent = `
   .session .bar {
     grid-row: 1;
     align-self: stretch;
-    margin-block: -14px;
   }
   .session[aria-expanded="true"] {
     padding-bottom: 48px;
-  }
-  .session[aria-expanded="true"] .bar {
-    margin-bottom: -48px;
   }
   .session-heading {
     display: flow-root;
@@ -97,10 +93,14 @@ enhancementStyles.textContent = `
   .plan-dot.active { background: var(--green); }
   .chart-date-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 0 0 14px; }
   .chart-date-filters .field { min-width: 0; }
-  .chart-date-filters .input { display: block; width: 100%; max-width: 100%; min-width: 0; -webkit-appearance: none; appearance: none; }
+  .chart-date-filters .input { display: block; width: 100%; max-width: 100%; min-width: 0; padding-inline: 8px; -webkit-appearance: none; appearance: none; }
+  .chart-date-filters input::-webkit-date-and-time-value { text-align: left; }
   @media (max-width: 520px) {
-    .chart-date-filters { grid-template-columns: minmax(0, 1fr); }
+    .chart-date-filters .input { font-size: 14px; }
   }
+  .modal-foot.stacked-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .stacked-actions .btn { width: 100%; min-height: 46px; }
+  #resetBtn { display: block; margin-bottom: 10px; }
   .plan-list[hidden] {
     display: none;
   }
