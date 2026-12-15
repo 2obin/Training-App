@@ -26,9 +26,9 @@ enhancementStyles.textContent = `
     overflow-wrap: anywhere;
   }
   .session-row .edit-unit {
-    top: 10px;
+    top: auto;
     right: 10px;
-    bottom: auto;
+    bottom: 10px;
     font-size: 22px;
   }
   .session .content {
@@ -39,7 +39,15 @@ enhancementStyles.textContent = `
     align-items: stretch;
   }
   .session .bar {
+    grid-row: 1;
+    align-self: stretch;
     margin-block: -14px;
+  }
+  .session[aria-expanded="true"] {
+    padding-bottom: 48px;
+  }
+  .session[aria-expanded="true"] .bar {
+    margin-bottom: -48px;
   }
   .session-heading {
     display: flow-root;
@@ -54,21 +62,6 @@ enhancementStyles.textContent = `
     float: right;
     margin-left: 8px;
     flex-wrap: nowrap;
-  }
-  .session[aria-expanded="true"] .session-heading {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
-  }
-  .session[aria-expanded="true"] .session-heading h3 {
-    order: -1;
-    width: 100%;
-    padding-right: 38px;
-  }
-  .session[aria-expanded="true"] .session-heading .km {
-    float: none;
-    margin-left: 0;
   }
   .session .meta {
     margin-top: 6px;
@@ -104,7 +97,10 @@ enhancementStyles.textContent = `
   .plan-dot.active { background: var(--green); }
   .chart-date-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 0 0 14px; }
   .chart-date-filters .field { min-width: 0; }
-  .chart-date-filters .input { min-width: 0; }
+  .chart-date-filters .input { display: block; width: 100%; max-width: 100%; min-width: 0; -webkit-appearance: none; appearance: none; }
+  @media (max-width: 520px) {
+    .chart-date-filters { grid-template-columns: minmax(0, 1fr); }
+  }
   .plan-list[hidden] {
     display: none;
   }
