@@ -21,18 +21,35 @@ enhancementStyles.textContent = `
   }
   .session-description {
     grid-column: 1 / -1;
-    grid-row: 2;
+    grid-row: 3;
     margin: 4px 0 0;
     padding: 0 8px;
     white-space: normal;
     overflow-wrap: anywhere;
   }
-  .session[aria-expanded="true"] .content,
-  .session[aria-expanded="true"] .km {
+  .session[aria-expanded="true"] .content {
+    grid-column: 2;
+    grid-row: 1;
+    padding-right: 0;
+  }
+  .session[aria-expanded="true"] .meta {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    margin-top: 0;
     padding-right: 44px;
   }
+  .session[aria-expanded="true"] .km {
+    grid-column: 3;
+    grid-row: 1;
+    padding-right: 44px;
+  }
+  .session[aria-expanded="true"] .session-description {
+    grid-column: 2 / -1;
+    grid-row: 3;
+    padding-right: 0;
+  }
   .session-row .edit-unit {
-    top: 10px;
+    top: 15px;
     right: 10px;
     bottom: auto;
   }
@@ -44,6 +61,11 @@ enhancementStyles.textContent = `
   .session .km {
     grid-column: 3;
     grid-row: 1;
+  }
+  .week[hidden],
+  .day-row[hidden],
+  .session-row[hidden] {
+    display: none !important;
   }
   .plan-management-actions {
     display: grid;
@@ -99,7 +121,7 @@ enhancementStyles.textContent = `
     margin-bottom: 8px;
   }
   @media (max-width: 520px) {
-    .session[aria-expanded="true"] .content,
+    .session[aria-expanded="true"] .meta,
     .session[aria-expanded="true"] .km {
       padding-right: 40px;
     }
@@ -143,6 +165,14 @@ function applyDisplayEnhancements() {
   document.querySelectorAll('.session').forEach(session => {
     const description = session.querySelector('.session-description');
     if (description && description.parentElement !== session) session.append(description);
+
+    const meta = session.querySelector('.meta');
+    const content = session.querySelector('.content');
+    if (meta && content && session.getAttribute('aria-expanded') === 'true') {
+      session.append(meta);
+    } else if (meta && content && meta.parentElement !== content) {
+      content.append(meta);
+    }
   });
 
   document.querySelectorAll('#weekList, #allList').forEach(host => {
@@ -196,6 +226,7 @@ document.addEventListener('click', event => {
 });
 
 const importButton = $('#importBtn');
+importButton.textContent = '＋ Importieren';
 const managementButtons = document.createElement('div');
 managementButtons.className = 'plan-management-actions';
 importButton.before(managementButtons);
@@ -204,7 +235,7 @@ importButton.classList.remove('plan-import');
 const mergeButton = document.createElement('button');
 mergeButton.className = 'btn primary';
 mergeButton.type = 'button';
-mergeButton.textContent = 'Pläne zusammenführen';
+mergeButton.textContent = 'Zusammenführen';
 managementButtons.append(mergeButton);
 
 const mergePanel = document.createElement('section');
@@ -235,7 +266,7 @@ function refreshMergeOptions() {
 function updateMergeMode() {
   mergePanel.hidden = !mergeMode;
   $('#planList').hidden = mergeMode;
-  mergeButton.textContent = mergeMode ? 'Abbrechen' : 'Pläne zusammenführen';
+  mergeButton.textContent = mergeMode ? 'Abbrechen' : 'Zusammenführen';
   mergeButton.setAttribute('aria-expanded', String(mergeMode));
   if (mergeMode) refreshMergeOptions();
 }
@@ -329,6 +360,16 @@ $('#saveMergedPlan').addEventListener('click', () => {
     status.className = 'status bad';
     status.textContent = error.message || 'Der neue Trainingsplan konnte nicht gespeichert werden.';
   }
+});
+
+document.addEventListener('click', event => {
+  const session = event.target.closest('.session');
+  if (!session) return;
+  const meta = session.querySelector('.meta');
+  const content = session.querySelector('.content');
+  if (!meta || !content) return;
+  if (session.getAttribute('aria-expanded') === 'true') session.append(meta);
+  else content.append(meta);
 });
 
 render();
