@@ -1,5 +1,5 @@
-const CACHE = 'trainingsplan-pwa-v2';
-const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon-180.png'];
+const CACHE = 'trainingsplan-pwa-v4';
+const APP_FILES = ['./', './index.html', './enhancements.js', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon-180.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(APP_FILES)));
