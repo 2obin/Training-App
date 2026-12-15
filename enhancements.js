@@ -26,9 +26,9 @@ enhancementStyles.textContent = `
     overflow-wrap: anywhere;
   }
   .session-row .edit-unit {
-    top: auto;
+    top: 10px;
     right: 10px;
-    bottom: 10px;
+    bottom: auto;
     font-size: 22px;
   }
   .session .content {
@@ -42,8 +42,20 @@ enhancementStyles.textContent = `
     grid-row: 1;
     align-self: stretch;
   }
-  .session[aria-expanded="true"] {
-    padding-bottom: 48px;
+  .session[aria-expanded="true"] .session-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  .session[aria-expanded="true"] .session-heading h3 {
+    order: -1;
+    width: 100%;
+    padding-right: 38px;
+  }
+  .session[aria-expanded="true"] .session-heading .km {
+    float: none;
+    margin-left: 0;
   }
   .session-heading {
     display: flow-root;
@@ -100,7 +112,7 @@ enhancementStyles.textContent = `
   }
   .modal-foot.stacked-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; }
   .stacked-actions .btn { width: 100%; min-height: 46px; }
-  #resetBtn { display: block; margin-bottom: 10px; }
+  #editDate { display: block; width: 100%; max-width: 100%; min-width: 0; }
   .plan-list[hidden] {
     display: none;
   }
