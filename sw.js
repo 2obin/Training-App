@@ -1,4 +1,4 @@
-const CACHE = 'trainingsplan-pwa-v5';
+const CACHE = 'trainingsplan-pwa-v7';
 const APP_FILES = ['./', './index.html', './enhancements.js', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon-180.png'];
 
 self.addEventListener('install', event => {

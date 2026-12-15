@@ -28,7 +28,7 @@ enhancementStyles.textContent = `
     overflow-wrap: anywhere;
   }
   .session[aria-expanded="true"] .content {
-    grid-column: 2;
+    grid-column: 2 / -1;
     grid-row: 1;
     padding-right: 0;
   }
@@ -36,12 +36,6 @@ enhancementStyles.textContent = `
     grid-column: 2 / -1;
     grid-row: 2;
     margin-top: 0;
-    padding-right: 44px;
-  }
-  .session[aria-expanded="true"] .km {
-    grid-column: 3;
-    grid-row: 1;
-    padding-right: 44px;
   }
   .session[aria-expanded="true"] .session-description {
     grid-column: 2 / -1;
@@ -54,13 +48,51 @@ enhancementStyles.textContent = `
     bottom: auto;
   }
   .session .content {
-    grid-column: 2;
+    grid-column: 2 / -1;
     grid-row: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     min-width: 0;
   }
-  .session .km {
-    grid-column: 3;
-    grid-row: 1;
+  .session {
+    grid-template-columns: 5px minmax(0, 1fr);
+  }
+  .session-heading {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px 8px;
+    min-width: 0;
+  }
+  .session-heading h3 {
+    flex: 1 1 60%;
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .session-heading--wrapped h3 {
+    flex-basis: 100%;
+  }
+  .session-heading .km {
+    flex: 0 0 auto;
+    margin-right: 40px;
+    align-self: center;
+  }
+  .session-heading--wrapped .km {
+    flex-basis: calc(100% - 40px);
+    margin-right: 40px;
+  }
+  .session .meta {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-top: 4px;
+  }
+  .session[aria-expanded="true"] .session-heading {
+    grid-column: 1 / -1;
+  }
+  .session[aria-expanded="true"] .meta {
+    padding-right: 0;
   }
   .week[hidden],
   .day-row[hidden],
@@ -78,6 +110,11 @@ enhancementStyles.textContent = `
     min-height: 46px;
     margin: 0;
     padding: 9px;
+  }
+  .plan-management-actions button:nth-child(2) {
+    font-size: 12px;
+    letter-spacing: -.02em;
+    white-space: nowrap;
   }
   .plan-list[hidden] {
     display: none;
@@ -121,9 +158,8 @@ enhancementStyles.textContent = `
     margin-bottom: 8px;
   }
   @media (max-width: 520px) {
-    .session[aria-expanded="true"] .meta,
-    .session[aria-expanded="true"] .km {
-      padding-right: 40px;
+    .session-heading .km {
+      margin-right: 36px;
     }
   }
 `;
@@ -168,11 +204,25 @@ function applyDisplayEnhancements() {
 
     const meta = session.querySelector('.meta');
     const content = session.querySelector('.content');
+    let heading = content?.querySelector('.session-heading');
+    if (content && !heading) {
+      heading = document.createElement('div');
+      heading.className = 'session-heading';
+      const title = content.querySelector('h3');
+      const metrics = session.querySelector('.km');
+      if (title) heading.append(title);
+      if (metrics) heading.append(metrics);
+      content.prepend(heading);
+    }
+    if (heading) updateSessionHeadingLayout(session, heading);
     if (meta && content && session.getAttribute('aria-expanded') === 'true') {
       session.append(meta);
     } else if (meta && content && meta.parentElement !== content) {
       content.append(meta);
     }
+
+    const editButton = session.closest('.session-row')?.querySelector('.edit-unit');
+    if (editButton && !editButton.hidden) alignEditButton(session, editButton);
   });
 
   document.querySelectorAll('#weekList, #allList').forEach(host => {
@@ -208,6 +258,49 @@ function applyDisplayEnhancements() {
       host.append(empty);
     }
   });
+}
+
+function alignEditButton(session, editButton) {
+  const metrics = session.querySelector('.km');
+  const heading = session.querySelector('.session-heading');
+  const metric = metrics?.querySelector('.metric');
+  if (!metric && !heading) return;
+  const targetBounds = (metric || heading).getBoundingClientRect();
+  const rowBounds = session.closest('.session-row').getBoundingClientRect();
+  const top = !metric && heading.classList.contains('session-heading--wrapped')
+    ? targetBounds.bottom - rowBounds.top + 5
+    : targetBounds.top - rowBounds.top + (targetBounds.height - editButton.offsetHeight) / 2;
+  editButton.style.top = `${top}px`;
+}
+
+function updateSessionHeadingLayout(session, heading = session.querySelector('.session-heading')) {
+  const title = heading?.querySelector('h3');
+  if (!title || !heading.clientWidth) return;
+
+  const probe = title.cloneNode(false);
+  probe.textContent = title.textContent;
+  Object.assign(probe.style, {
+    position: 'fixed',
+    visibility: 'hidden',
+    width: 'max-content',
+    maxWidth: 'none',
+    whiteSpace: 'nowrap',
+    flex: 'none',
+    fontFamily: getComputedStyle(title).fontFamily,
+    fontSize: getComputedStyle(title).fontSize,
+    fontWeight: getComputedStyle(title).fontWeight,
+    letterSpacing: getComputedStyle(title).letterSpacing
+  });
+  document.body.append(probe);
+  const titleWidth = probe.getBoundingClientRect().width;
+  probe.remove();
+
+  const metrics = heading.querySelector('.km');
+  const metricsWidth = metrics ? metrics.getBoundingClientRect().width + 48 : 0;
+  heading.classList.toggle('session-heading--wrapped', titleWidth + metricsWidth > heading.clientWidth);
+
+  const editButton = session.closest('.session-row')?.querySelector('.edit-unit');
+  if (editButton && !editButton.hidden) alignEditButton(session, editButton);
 }
 
 const originalRenderWithSessionState = render;
@@ -370,6 +463,16 @@ document.addEventListener('click', event => {
   if (!meta || !content) return;
   if (session.getAttribute('aria-expanded') === 'true') session.append(meta);
   else content.append(meta);
+  requestAnimationFrame(() => {
+    const editButton = session.closest('.session-row')?.querySelector('.edit-unit');
+    if (editButton && !editButton.hidden) alignEditButton(session, editButton);
+  });
+});
+
+addEventListener('resize', () => {
+  document.querySelectorAll('.session').forEach(session => {
+    updateSessionHeadingLayout(session);
+  });
 });
 
 render();
