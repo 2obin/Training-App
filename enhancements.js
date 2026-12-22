@@ -221,9 +221,10 @@ function applyDisplayEnhancements() {
         }
       });
       week.querySelectorAll('.day-row').forEach(day => {
-        day.hidden = ![...day.querySelectorAll('.session-row')].some(row => !row.hidden);
+        day.hidden = ![...day.querySelectorAll('.session-row')].some(row => !row.hidden)
+          && (selectedStatFilters.size > 0 || !day.querySelector('.free-day'));
       });
-      week.hidden = weekCount === 0;
+      week.hidden = weekCount === 0 && (selectedStatFilters.size > 0 || !week.querySelector('.free-day'));
       const total = week.querySelector('.week-total');
       if (total) total.textContent = `${weekKm.toLocaleString('de-DE')} km`;
     });
