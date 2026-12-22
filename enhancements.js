@@ -210,6 +210,10 @@ function applyDisplayEnhancements() {
       let weekCount = 0;
       let weekKm = 0;
       week.querySelectorAll('.session-row').forEach(row => {
+        if (row.classList.contains('free-day')) {
+          row.hidden = selectedStatFilters.size > 0;
+          return;
+        }
         const session = row.querySelector('.session');
         const entry = data[Number(session?.dataset.entryIndex)];
         const visible = Boolean(entry && matchesSelectedStats(entry));
